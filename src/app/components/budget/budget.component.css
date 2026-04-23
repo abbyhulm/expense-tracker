@@ -1,0 +1,9 @@
+.container { padding: 24px; max-width: 1200px; margin: 0 auto; }
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.form-card { margin-bottom: 24px; padding: 8px; }
+.form-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.budget-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.budget-card { padding: 8px; }
+.amounts { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; color: #666; }
+.alert { color: #E74C3C; font-weight: bold; margin-top: 8px; }
+.warning { color: #F39C12; font-weight: bold; margin-top: 8px; }

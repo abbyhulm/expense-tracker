@@ -1,0 +1,11 @@
+.container { padding: 24px; max-width: 1200px; margin: 0 auto; }
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.form-card { margin-bottom: 24px; padding: 8px; }
+.filter-card { margin-bottom: 24px; padding: 8px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.filter-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.full-width { grid-column: span 2; }
+.form-actions { grid-column: span 2; display: flex; gap: 8px; }
+.income { color: #2ECC71; font-weight: bold; }
+.expense { color: #E74C3C; font-weight: bold; }
+table { width: 100%; }

@@ -1,0 +1,54 @@
+<div class="container">
+  <div class="header">
+    <h1>Budget Planning</h1>
+    <button mat-raised-button color="primary" (click)="showForm = !showForm">
+      <mat-icon>add</mat-icon> Set Budget
+    </button>
+  </div>
+
+  <mat-card *ngIf="showForm" class="form-card">
+    <mat-card-header><mat-card-title>New Budget</mat-card-title></mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="submit()" class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Category</mat-label>
+          <mat-select formControlName="category">
+            <mat-option *ngFor="let c of categories" [value]="c.name">{{ c.icon }} {{ c.name }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Budget Amount</mat-label>
+          <input matInput formControlName="amount" type="number">
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Month</mat-label>
+          <input matInput formControlName="month" type="month">
+        </mat-form-field>
+        <button mat-raised-button color="primary" type="submit">Save</button>
+        <button mat-button type="button" (click)="showForm = false">Cancel</button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="budget-grid">
+    <mat-card *ngFor="let b of budgets" class="budget-card">
+      <mat-card-header>
+        <mat-card-title>{{ b.category }}</mat-card-title>
+        <mat-card-subtitle>{{ b.month }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="amounts">
+          <span>Spent: {{ getSpent(b.category, b.month) | currency }}</span>
+          <span>Budget: {{ b.amount | currency }}</span>
+        </div>
+        <mat-progress-bar [mode]="'determinate'" [value]="getProgress(b)" [color]="getProgressColor(b)"></mat-progress-bar>
+        <p class="alert" *ngIf="getProgress(b) >= 100">⚠️ Budget exceeded!</p>
+        <p class="warning" *ngIf="getProgress(b) >= 80 && getProgress(b) < 100">⚠️ Nearing budget limit!</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-icon-button color="warn" (click)="delete(b.id!)"><mat-icon>delete</mat-icon></button>
+      </mat-card-actions>
+    </mat-card>
+    <p *ngIf="budgets.length === 0">No budgets set yet.</p>
+  </div>
+</div>

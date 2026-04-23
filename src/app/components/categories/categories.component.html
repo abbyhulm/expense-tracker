@@ -1,0 +1,54 @@
+<div class="container">
+  <div class="header">
+    <h1>Categories</h1>
+    <button mat-raised-button color="primary" (click)="showForm = !showForm">
+      <mat-icon>add</mat-icon> Add Category
+    </button>
+  </div>
+
+  <mat-card *ngIf="showForm" class="form-card">
+    <mat-card-header><mat-card-title>New Category</mat-card-title></mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="submit()" class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Name</mat-label>
+          <input matInput formControlName="name">
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Icon (emoji)</mat-label>
+          <input matInput formControlName="icon">
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Color</mat-label>
+          <input matInput formControlName="color" type="color">
+        </mat-form-field>
+        <button mat-raised-button color="primary" type="submit">Save</button>
+        <button mat-button type="button" (click)="showForm = false">Cancel</button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <h2>Default Categories</h2>
+  <div class="category-grid">
+    <mat-card *ngFor="let c of defaultCategories" class="category-card">
+      <mat-card-content>
+        <span class="icon" [style.background]="c.color">{{ c.icon }}</span>
+        <span class="name">{{ c.name }}</span>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <h2>My Categories</h2>
+  <div class="category-grid">
+    <mat-card *ngFor="let c of userCategories" class="category-card">
+      <mat-card-content>
+        <span class="icon" [style.background]="c.color">{{ c.icon }}</span>
+        <span class="name">{{ c.name }}</span>
+        <button mat-icon-button color="warn" (click)="delete(c.id!)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </mat-card-content>
+    </mat-card>
+    <p *ngIf="userCategories.length === 0">No custom categories yet.</p>
+  </div>
+</div>

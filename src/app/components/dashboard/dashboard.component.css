@@ -1,0 +1,18 @@
+.dashboard-container { padding: 24px; max-width: 1200px; margin: 0 auto; }
+h1 { margin-bottom: 24px; color: #333; }
+.summary-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+.summary-card mat-card-content { display: flex; align-items: center; gap: 16px; padding: 16px; }
+.summary-card mat-icon { font-size: 48px; width: 48px; height: 48px; }
+.summary-card.income mat-icon { color: #2ECC71; }
+.summary-card.expense mat-icon { color: #E74C3C; }
+.summary-card.balance mat-icon { color: #3498DB; }
+.summary-card p { margin: 0; color: #666; }
+.summary-card h2 { margin: 4px 0 0; font-size: 24px; }
+.charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+.chart-card { padding: 8px; }
+.recent-card { padding: 8px; }
+.transaction-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #eee; }
+.category { font-weight: 500; min-width: 100px; }
+.notes { color: #666; flex: 1; padding: 0 16px; }
+.amount.income { color: #2ECC71; font-weight: bold; }
+.amount.expense { color: #E74C3C; font-weight: bold; }

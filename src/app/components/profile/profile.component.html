@@ -1,0 +1,26 @@
+<div class="container">
+  <h1>Profile</h1>
+  <mat-card class="profile-card">
+    <mat-card-header>
+      <mat-card-title>My Profile</mat-card-title>
+      <mat-card-subtitle>Manage your account details</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="save()" class="form">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Name</mat-label>
+          <input matInput formControlName="name">
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" type="email">
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Monthly Budget Goal ($)</mat-label>
+          <input matInput formControlName="budgetGoal" type="number">
+        </mat-form-field>
+        <button mat-raised-button color="primary" type="submit">Save Changes</button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

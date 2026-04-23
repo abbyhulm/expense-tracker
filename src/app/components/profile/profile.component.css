@@ -1,0 +1,4 @@
+.container { padding: 24px; max-width: 600px; margin: 0 auto; }
+.profile-card { padding: 16px; }
+.form { display: flex; flex-direction: column; gap: 8px; }
+.full-width { width: 100%; }
